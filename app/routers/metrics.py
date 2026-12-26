@@ -22,7 +22,7 @@ def get_funnel(
     with db_cursor() as cur:
         cur.execute(
             """
-            SELECT event_name, COUNT(DISTINCT external_user_id) AS users
+            SELECT event_name, COUNT(DISTINCT user_id) AS users
             FROM events
             WHERE event_name IN (%s, %s, %s)
             GROUP BY event_name
